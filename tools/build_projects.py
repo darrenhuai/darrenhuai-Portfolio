@@ -158,8 +158,8 @@ PROJECTS = [
             }),
         ],
         "gallery": [
-            {"src": "watchglass-dashboard.webp", "w": 1160, "h": 587, "wide": True,
-             "alt": "The watch list: three watches on the built-in demo cameras with their last readings and when each last fired.",
+            {"src": "watchglass-dashboard.webp", "w": 1160, "h": 557, "wide": True,
+             "alt": "The watch list: two watches on the built-in demo cameras, reading PRINT COMPLETE and 25.3, each with when it last fired.",
              "caption": "The watch list, with each watch's last reading and when it last fired."},
             {"src": "watchglass-region-editor.webp", "w": 1160, "h": 900,
              "alt": "A watch's detail page: a box drawn over PRINT COMPLETE on a printer screen, and a test result that reads PRINT COMPLETE at 96% confidence.",
@@ -247,9 +247,9 @@ PROJECTS = [
             "kind": "phones",
             "items": [
                 {"src": "kinetic-results-phone.webp", "w": 390, "h": 844,
-                 "alt": "Results screen: the wrist's path through a strike drawn over a dark trace and colored by speed, with joint toggles and a speed build list for hip, shoulder and elbow."},
+                 "alt": "Results screen for a cross: a Needs work verdict, joint order, balance, clean reps and score, the top fault to fix, and the video paused at the strike with shoulder and elbow at top speed."},
                 {"src": "kinetic-analyse-phone.webp", "w": 390, "h": 844,
-                 "alt": "New analysis screen: sport, strike and stance selectors above a footage picker."},
+                 "alt": "New analysis screen: sport, strike and stance selectors, with the tracked arm named, above a video picker."},
             ],
             "caption": "Results and setup screens.",
         },
