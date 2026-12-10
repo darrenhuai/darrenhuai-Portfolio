@@ -349,8 +349,16 @@ NAV = [("experience", "Experience"), ("projects", "Work"), ("open-source", "Open
 
 
 # ---------------------------------------------------------------------------------------------
-# Open source. Every merged pull request authored by darrenhuai, from the GitHub search API on
-# 2026-10-05 (`gh search prs --author=darrenhuai --merged`). Dates are merge dates.
+# Open source. The two columns are a selection of the merged pull requests in virtualenv and
+# platformdirs; the singles and open lists were checked against the GitHub search API on 2026-12-10
+# (`gh search prs --author=darrenhuai --merged`, and `--state=open`). Dates are merge dates.
+#
+# The lead's count is a rounded-down figure, hand-updated: on 2026-12-10 there were 77 merged
+# pull requests in other people's repositories.
+OSS_MERGED_LABEL = "60+"
+OSS_LEAD_FIXES = ["virtualenv", "platformdirs", "python-discovery", "filelock"]
+OSS_LEAD_TESTS = ["poetry", "pluggy", "tomlkit"]
+
 # ---------------------------------------------------------------------------------------------
 OSS_PROJECTS = [
     {
@@ -392,22 +400,22 @@ OSS_PROJECTS = [
     },
 ]
 
-# One merged PR each, mostly test coverage, from the first two weeks of August 2026.
+# One merged PR each, mostly test coverage.
 OSS_SINGLES = [
     ("python-poetry/poetry", 10986, "2026-08-01", "Test coverage for poetry.toml.TOMLFile"),
     ("qutip/qutip-qtrl", 61, "2026-08-05", "Remove an unused helper from the optimizer"),
     ("more-itertools/more-itertools", 1235, "2026-08-10", "Close the last coverage gaps and fix a no-op equality assertion"),
     ("posit-dev/orbital", 125, "2026-08-11", "Cover the folding branches in Optimizer and drop a dead debug method"),
     ("pytest-dev/pluggy", 718, "2026-08-12", "Cover pluggy.__version__ and HookCaller._remove_plugin"),
+    ("python-poetry/tomlkit", 570, "2026-10-12", "Cover the _types wrapper operators"),
+    ("AcademySoftwareFoundation/rez", 2156, "2026-11-13", "Base26 identifier ordering and input validation, with unit tests"),
 ]
 
 # Open at the time of writing. Check them before each rebuild.
 OSS_OPEN = [
     ("pypa/setuptools", 5323, "Treat an explicitly empty value as set, not absent, when writing Dynamic"),
-    ("AcademySoftwareFoundation/rez", 2156, "Base26 identifier ordering and input validation, with unit tests"),
     ("gorakhargosh/watchdog", 1201, "Cover platform-specific observer selection"),
     ("jd/tenacity", 667, "Cover the before and sleep callbacks"),
-    ("python-poetry/tomlkit", 570, "Cover the _types wrapper operators"),
     ("kubeflow/sdk", 621, "Cover KubernetesBackend.connect()"),
 ]
 
@@ -540,17 +548,17 @@ def excerpt_html() -> str:
 
 
 def oss_html() -> str:
-    merged_total = sum(len(p["merged"]) for p in OSS_PROJECTS) + len(OSS_SINGLES)
-    projects_total = len(OSS_PROJECTS) + len({repo for repo, *_ in OSS_SINGLES})
-    fixes = sum(len(p["merged"]) for p in OSS_PROJECTS)
-    words = {26: "Twenty-six", 21: "Twenty-one", 7: "seven", 6: "Six", 5: "five"}
-    dates = sorted([d for p in OSS_PROJECTS for _, d, _ in p["merged"]] + [d for _, _, d, _ in OSS_SINGLES])
-    months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-    long_date = lambda iso: f"{months[int(iso[5:7]) - 1]} {int(iso[8:10])}"
+    words = {4: "Four", 5: "Five", 6: "Six", 7: "Seven"}
+
+    def series(items: list[str], oxford: bool = False) -> str:
+        if len(items) == 1:
+            return items[0]
+        return ", ".join(items[:-1]) + ("," if oxford else "") + " and " + items[-1]
+
     out = [
-        f'<p class="lead">Since August 2026, {merged_total} of my pull requests have been merged into {words.get(projects_total, projects_total)} Python projects. '
-        f'{words.get(fixes, fixes)} of them are bug fixes in virtualenv and platformdirs, two libraries that most Python tooling depends on. '
-        f'The first was merged on {long_date(dates[0])} and the latest on {long_date(dates[-1])}. Each link goes to the pull request.</p>',
+        f'<p class="lead">Since August 2026, {OSS_MERGED_LABEL} of my pull requests have been merged into Python projects including '
+        f'{series(OSS_LEAD_FIXES, oxford=True)} - libraries that most Python tooling depends on - '
+        f'plus test coverage for {series(OSS_LEAD_TESTS, oxford=True)}. Each link goes to the pull request.</p>',
         '        <div class="oss-cols">',
     ]
     for p in OSS_PROJECTS:
@@ -570,8 +578,8 @@ def oss_html() -> str:
     singles = [ext(pr_url(repo, number), repo.split("/")[1]) for repo, number, _, _ in OSS_SINGLES]
     opens = [ext(pr_url(repo, number), "the Kubeflow SDK" if repo == "kubeflow/sdk" else repo.split("/")[1]) for repo, number, _ in OSS_OPEN]
     out.append(
-        f'        <p class="oss-note">One each, also merged, in {", ".join(singles[:-1])} and {singles[-1]}, mostly test coverage. '
-        f'{words.get(len(OSS_OPEN), len(OSS_OPEN))} more are open and in review: {", ".join(opens[:-1])} and {opens[-1]}.</p>'
+        f'        <p class="oss-note">One each, also merged, in {series(singles)}, mostly test coverage. '
+        f'{words.get(len(OSS_OPEN), len(OSS_OPEN))} more are open and in review: {series(opens)}.</p>'
     )
     out.append(
         '        <figure class="diff" data-reveal="rise">\n'
