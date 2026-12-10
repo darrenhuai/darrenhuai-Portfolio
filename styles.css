@@ -571,6 +571,17 @@ code {
   .resume-strip .links { justify-content: flex-end; }
 }
 
+/* ---------- The card room ---------- */
+.lounge-strip { display: grid; gap: var(--s6); align-items: center; }
+.lounge-plate { display: block; aspect-ratio: 5 / 3; background: #0b0705; border-color: transparent; }
+.lounge-plate img { transition: transform 600ms var(--ease-out); }
+.lounge-strip:hover .lounge-plate img { transform: scale(1.03); }
+.lounge-copy .lead { margin-top: var(--s3); max-inline-size: 48ch; }
+.lounge-copy .links { margin-top: var(--s5); }
+@media (min-width: 900px) {
+  .lounge-strip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s8); }
+}
+
 /* ---------- About ---------- */
 .about-grid { display: grid; gap: var(--s7); margin-top: var(--s8); align-items: start; }
 .about-text { max-inline-size: 52ch; color: var(--ink); }

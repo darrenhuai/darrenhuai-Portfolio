@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Card Room, Darren Huai</title>
+  <meta name="description" content="Darren Huai's portfolio as an old card room: click the cards, the chips, the portrait or the signpost to read about his work, open source and experience.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0705">
+  <link rel="canonical" href="https://darrenhuai.github.io/darrenhuai-Portfolio/lounge.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://darrenhuai.github.io/darrenhuai-Portfolio/lounge.html">
+  <meta property="og:title" content="The Card Room, Darren Huai">
+  <meta property="og:description" content="Darren Huai's portfolio as an old card room you can click around in.">
+  <meta property="og:image" content="https://darrenhuai.github.io/darrenhuai-Portfolio/img/lounge.webp">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-italic-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geistmono-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="lounge.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+  <script type="module" src="js/lounge.js"></script>
+</head>
+<body>
+  <canvas id="lounge-canvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="back" href="index.html"><span aria-hidden="true">&larr;</span> Back to the site</a>
+    <p class="mark">The Card Room</p>
+  </header>
+
+  <nav class="tags" id="tags" aria-label="Things in the room" tabindex="-1"></nav>
+  <p class="hint" id="hint" aria-hidden="true">Drag to look around. Click a sign, or anything that catches the light.</p>
+
+  <aside class="panel" id="panel" aria-labelledby="panel-title" hidden>
+    <button type="button" class="panel-close" id="panel-close">Close<span class="visually-hidden"> this card</span></button>
+    <div class="panel-inner">
+      <p class="panel-kicker" id="panel-kicker"></p>
+      <h2 class="panel-title" id="panel-title" tabindex="-1"></h2>
+      <div class="panel-body" id="panel-body"></div>
+    </div>
+  </aside>
+
+  <div class="intro" id="intro">
+    <div class="intro-card">
+      <p class="intro-kicker">Darren Huai</p>
+      <h1>The Card Room</h1>
+      <p class="intro-text" id="intro-text">My portfolio as an old card room. Click the cards, the chips, the ledger or the signs out front.</p>
+      <p class="intro-progress" id="intro-progress" aria-live="polite">Shuffling the deck<span class="dots" aria-hidden="true"></span> <span id="intro-pct">0</span>%</p>
+      <button type="button" class="intro-enter" id="intro-enter" hidden>Deal me in</button>
+      <noscript><p class="intro-text">The room needs JavaScript. <a href="index.html">The regular site</a> has everything in it.</p></noscript>
+    </div>
+  </div>
+</body>
+</html>

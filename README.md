@@ -22,6 +22,8 @@ three.js hex board that is a 3D take on [ChessTan](https://store.steampowered.co
 | `img/pro_pic*.jpg`, `img/pro_pic*.webp` | The portrait at 960 and 480 wide, cut from the original photo. |
 | `img/work/` | Real screenshots, the watchglass demo recording, and the ChessTan Steam trailer (muted). |
 | `img/og.png` | The social preview: a 1200x630 screenshot of the hero in the light theme. Retake it when the hero changes. |
+| `lounge.html`, `lounge.css`, `js/lounge.js`, `js/lounge-scene.js` | The card room: the site as a 3D diorama of an old card room, linked from the "After hours" section. The scene is built in code (no models); the panels read their copy from `index.html` when the page loads, so there is nothing to keep in step. Without WebGL it shows a plain list. |
+| `img/lounge*.webp` | The card room preview on the front page: a screenshot of its wide view. Retake it when the room changes. |
 | `tools/hero-still.html` | Renders the board at 1600x1200 to regenerate `img/hero-board-*.webp`. |
 | `DESIGN.md` | The design tokens the page was built from. |
 
