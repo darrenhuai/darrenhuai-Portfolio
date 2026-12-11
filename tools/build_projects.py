@@ -116,8 +116,8 @@ PROJECTS = [
             "span": 5,
             "cover": "image",
             "sub": "A watcher for screens",
-            "src": "watchglass-demo-still.webp", "w": 960, "h": 640, "position": "50% 50%",
-            "video": "watchglass-demo.mp4",  # plays on hover, or once in view on touch screens (js/main.js)
+            "src": "watchglass-card.webp", "w": 1280, "h": 960, "position": "50% 50%",
+            "video": "watchglass-card.mp4",  # plays on hover, or once in view on touch screens (js/main.js)
             "alt": "",
             "lead": "Point a camera at any screen and get a notification when what it shows changes. I made it because heat pump panels, 3D printers and bench scales show their state on a screen and nowhere else.",
             "stack": "Go, Docker, Tesseract OCR, MQTT",
@@ -247,7 +247,7 @@ PROJECTS = [
             "kind": "phones",
             "items": [
                 {"src": "kinetic-results-phone.webp", "w": 390, "h": 844,
-                 "alt": "Results screen for a cross: a Needs work verdict, joint order, balance, clean reps and score, the top fault to fix, and the video paused at the strike with shoulder and elbow at top speed."},
+                 "alt": "Results screen, Trace tab: the speed build from hip to wrist, with shoulder 64, elbow 95 and wrist 100 and a note that speed builds down the chain, above the chain timing between joints in milliseconds."},
                 {"src": "kinetic-analyse-phone.webp", "w": 390, "h": 844,
                  "alt": "New analysis screen: sport, strike and stance selectors, with the tracked arm named, above a video picker."},
             ],
